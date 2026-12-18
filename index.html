@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velora | Car Rental</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">V</div>
+                <div><strong>El7ag ALi</strong><small>DRIVE YOUR WAY</small></div>
+            </div>
+            <div class="nav-label">WORKSPACE</div>
+            <button class="nav-btn active" data-view="dashboard"><span>⌂</span><span class="nav-text">Overview</span></button>
+            <button class="nav-btn" data-view="fleet"><span>▣</span><span class="nav-text">Explore cars</span></button>
+            <button class="nav-btn" data-view="reservations"><span>▤</span><span class="nav-text">My reservations</span></button>
+            <div class="nav-label">MANAGEMENT</div>
+            <button class="nav-btn" data-view="fleet-admin"><span>⚙</span><span class="nav-text">Fleet management</span></button>
+            <button class="nav-btn" data-view="reports"><span>▥</span><span class="nav-text">Reports</span></button>
+            <div class="nav-label">ACCOUNT</div>
+            <button class="nav-btn" data-view="account"><span>◉</span><span class="nav-text">Sign in / Register</span></button>
+            <button class="nav-btn hidden" id="logoutBtn"><span>↪</span><span class="nav-text">Sign out</span></button>
+            <div class="sidebar-bottom">VELORA RENTALS<br>Reliable journeys start here.<br>© 2026 Velora</div>
+        </aside>
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <div class="eyebrow" id="crumb">WELCOME TO VELORA</div>
+                    <h1 class="page-title" id="pageTitle">Find your next ride.</h1>
+                </div>
+                <div class="top-right"><button class="btn btn-outline" id="headerSignIn" onclick="showView('account')">Sign in</button>
+                    <div class="user-pill hidden" id="userPill">
+                        <div class="avatar" id="avatar">G</div><span class="user-name" id="userName">Guest</span></div>
+                </div>
+            </header>
+
+            <section class="view active" id="view-dashboard">
+                <div class="hero">
+                    <div>
+                        <div class="eyebrow" style="color:#e4c68e">YOUR JOURNEY, YOUR RULES</div>
+                        <h2>Every road has a<br>better way to travel.</h2>
+                        <p>Discover a carefully selected fleet, book in a few simple steps, and enjoy the freedom to go wherever life takes you.</p><button class="btn btn-gold" onclick="showView('fleet')">Explore available cars →</button></div>
+                    <div class="hero-art">🚘</div>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-top">Cars in fleet <span class="stat-icon">▣</span></div><strong id="statCars">—</strong><small>Across all offices</small></div>
+                    <div class="stat">
+                        <div class="stat-top">Available now <span class="stat-icon">✓</span></div><strong id="statAvailable">—</strong><small>Ready for your journey</small></div>
+                    <div class="stat">
+                        <div class="stat-top">Our locations <span class="stat-icon">⌖</span></div><strong id="statOffices">—</strong><small>Pick up where it suits you</small></div>
+                    <div class="stat">
+                        <div class="stat-top">Car categories <span class="stat-icon">◇</span></div><strong id="statModels">—</strong><small>Options for every trip</small></div>
+                </div>
+                <div class="section-head">
+                    <div>
+                        <h3>Find the right car</h3>
+                        <p>Filter by location, budget and specifications.</p>
+                    </div><button class="btn btn-soft" onclick="showView('fleet')">View full fleet →</button></div>
+                <div class="panel">
+                    <div class="filters">
+                        <div class="field"><label>Pickup location</label><select id="homeCity"><option value="">All locations</option></select></div>
+                        <div class="field"><label>Body type</label><select id="homeBody"><option value="">Any type</option><option>sedan</option><option>SUV</option><option>hatchback</option><option>van</option></select></div>
+                        <div class="field"><label>Transmission</label><select id="homeTransmission"><option value="">Any</option><option value="automatic">Automatic</option><option value="manual">Manual</option></select></div>
+                        <div class="filter-actions"><button class="btn btn-primary" style="width:100%" onclick="homeSearch()">Search cars</button></div>
+                    </div>
+                </div>
+                <div class="section-head">
+                    <div>
+                        <h3>Popular choices</h3>
+                        <p>A few options from our current fleet.</p>
+                    </div>
+                </div>
+                <div class="car-grid" id="featuredCars">
+                    <div class="empty">Loading fleet…</div>
+                </div>
+            </section>
+
+            <section class="view" id="view-fleet">
+                <div class="section-head">
+                    <div>
+                        <h3>Explore our fleet</h3>
+                        <p>Search available vehicles across all Velora offices.</p>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="filters">
+                        <div class="field"><label>Brand</label><input id="fBrand" placeholder="e.g. Toyota"></div>
+                        <div class="field"><label>Model</label><input id="fModel" placeholder="e.g. Corolla"></div>
+                        <div class="field"><label>Office city</label><select id="fCity"><option value="">All cities</option></select></div>
+                        <div class="field"><label>Body type</label><select id="fBody"><option value="">Any type</option><option>sedan</option><option>SUV</option><option>hatchback</option><option>van</option></select></div>
+                        <div class="field"><label>Transmission</label><select id="fTransmission"><option value="">Any</option><option value="automatic">Automatic</option><option value="manual">Manual</option></select></div>
+                        <div class="field"><label>Fuel type</label><select id="fFuel"><option value="">Any</option><option>petrol</option><option>diesel</option><option>hybrid</option><option>electric</option></select></div>
+                        <div class="field"><label>Minimum seats</label><input id="fSeats" type="number" min="1" placeholder="Any"></div>
+                        <div class="field"><label>Status</label><select id="fStatus"><option value="">All statuses</option><option value="active">Active</option><option value="rented">Rented</option><option value="out_of_service">Out of service</option></select></div>
+                        <div class="field"><label>Minimum daily rate</label><input id="fMinRate" type="number" min="0" placeholder="EGP"></div>
+                        <div class="field"><label>Maximum daily rate</label><input id="fMaxRate" type="number" min="0" placeholder="EGP"></div>
+                        <div class="field"><label>Pickup date</label><input id="fStart" type="date"></div>
+                        <div class="field"><label>Return date</label><input id="fEnd" type="date"></div>
+                    </div>
+                    <div class="form-actions"><button class="btn btn-primary" onclick="loadCars('fleetCars')">Apply filters</button><button class="btn btn-outline" onclick="clearCarFilters()">Clear</button><span class="muted" id="carCount" style="font-size:11px"></span></div>
+                </div>
+                <div style="height:16px"></div>
+                <div class="car-grid" id="fleetCars">
+                    <div class="empty">Loading cars…</div>
+                </div>
+            </section>
+
+            <section class="view" id="view-reservations">
+                <div class="section-head">
+                    <div>
+                        <h3>Your reservations</h3>
+                        <p>Track bookings, pickup, returns and payments.</p>
+                    </div><button class="btn btn-primary" onclick="showView('fleet')">＋ New reservation</button></div>
+                <div class="panel table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Booking</th>
+                                <th>Vehicle</th>
+                                <th>Dates</th>
+                                <th>Offices</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="myReservations">
+                            <tr>
+                                <td colspan="7" class="muted">Sign in to view your reservations.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="view" id="view-fleet-admin">
+                <div class="section-head">
+                    <div>
+                        <h3>Fleet management</h3>
+                        <p>Register vehicles and maintain their operational status.</p>
+                    </div>
+                </div>
+                <div class="two-col">
+                    <div class="panel">
+                        <h3 style="font:800 15px Manrope;margin:0 0 5px">Register a vehicle</h3>
+                        <p class="muted" style="font-size:11px;margin:0 0 16px">Add a new car and its model details to the fleet.</p>
+                        <form id="addCarForm">
+                            <div class="form-grid">
+                                <div class="field"><label>Brand *</label><input name="brand" required placeholder="Toyota"></div>
+                                <div class="field"><label>Model *</label><input name="model_name" required placeholder="Corolla"></div>
+                                <div class="field"><label>Body type *</label><select name="body_type" required><option value="">Select</option><option>sedan</option><option>SUV</option><option>hatchback</option><option>van</option></select></div>
+                                <div class="field"><label>Transmission *</label><select name="transmission" required><option value="automatic">Automatic</option><option value="manual">Manual</option></select></div>
+                                <div class="field"><label>Fuel type *</label><select name="fuel_type" required><option value="petrol">Petrol</option><option value="diesel">Diesel</option><option value="hybrid">Hybrid</option><option value="electric">Electric</option></select></div>
+                                <div class="field"><label>Seats *</label><input name="seats" type="number" min="1" max="15" required value="5"></div>
+                                <div class="field"><label>Daily rate (EGP) *</label><input name="daily_rate" type="number" min="1" step=".01" required></div>
+                                <div class="field"><label>Plate ID *</label><input name="plate_id" required></div>
+                                <div class="field"><label>Office *</label><select name="office_id" id="addOffice" required></select></div>
+                                <div class="field"><label>Year *</label><input name="year" type="number" min="1990" max="2100" required value="2024"></div>
+                                <div class="field"><label>Color</label><input name="color" placeholder="White"></div>
+                                <div class="field"><label>Mileage (km)</label><input name="mileage" type="number" min="0" value="0"></div>
+                            </div>
+                            <div class="form-actions"><button class="btn btn-primary">Register car</button></div>
+                        </form>
+                        <div class="notice" id="addCarNotice"></div>
+                    </div>
+                    <div class="panel">
+                        <h3 style="font:800 15px Manrope;margin:0 0 5px">Update car status</h3>
+                        <p class="muted" style="font-size:11px;margin:0 0 16px">Change a vehicle between active, rented and out of service.</p>
+                        <form id="statusForm" class="stack">
+                            <div class="field"><label>Vehicle *</label><select name="car_id" id="statusCar" required></select></div>
+                            <div class="field"><label>New status *</label><select name="status" required><option value="active">Active</option><option value="rented">Rented</option><option value="out_of_service">Out of service</option></select></div>
+                            <div class="form-actions"><button class="btn btn-primary">Update status</button></div>
+                        </form>
+                        <div class="notice" id="statusNotice"></div>
+                        <div style="border-top:1px solid var(--line);margin-top:22px;padding-top:17px">
+                            <h4 style="font:800 13px Manrope;margin:0 0 10px">Current fleet</h4>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Plate</th>
+                                            <th>Vehicle</th>
+                                            <th>Office</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminCars"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="view" id="view-reports">
+                <div class="section-head">
+                    <div>
+                        <h3>Management reports</h3>
+                        <p>Generate the four reports required by the project.</p>
+                    </div>
+                </div>
+                <div class="report-grid">
+                    <div class="report-card">
+                        <h4>01 · Reservations by period</h4>
+                        <p>All reservations overlapping a selected period, including customer and vehicle information.</p>
+                        <div class="form-grid">
+                            <div class="field"><label>From</label><input type="date" id="rpStart"></div>
+                            <div class="field"><label>To</label><input type="date" id="rpEnd"></div>
+                        </div>
+                        <div class="form-actions"><button class="btn btn-primary" onclick="runReport('report_reservations_period',{start_date:val('rpStart'),end_date:val('rpEnd')},'report1')">Generate report</button></div>
+                    </div>
+                    <div class="report-card">
+                        <h4>02 · Car status on a date</h4>
+                        <p>Historical operational status of every car on the selected day.</p>
+                        <div class="field"><label>Date</label><input type="date" id="rpDate"></div>
+                        <div class="form-actions"><button class="btn btn-primary" onclick="runReport('report_car_status_date',{date:val('rpDate')},'report2')">Generate report</button></div>
+                    </div>
+                    <div class="report-card">
+                        <h4>03 · Customer reservations</h4>
+                        <p>All bookings for one customer, with customer details, car model and plate ID.</p>
+                        <div class="field"><label>Customer ID</label><input type="number" min="1" id="rpCustomer" placeholder="Enter customer ID"></div>
+                        <div class="form-actions"><button class="btn btn-primary" onclick="runReport('report_customer_reservations',{customer_id:val('rpCustomer')},'report3')">Generate report</button></div>
+                    </div>
+                    <div class="report-card">
+                        <h4>04 · Daily payments</h4>
+                        <p>Daily paid amounts within the selected period, grouped by payment date.</p>
+                        <div class="form-grid">
+                            <div class="field"><label>From</label><input type="date" id="payStart"></div>
+                            <div class="field"><label>To</label><input type="date" id="payEnd"></div>
+                        </div>
+                        <div class="form-actions"><button class="btn btn-primary" onclick="runReport('report_daily_payments',{start_date:val('payStart'),end_date:val('payEnd')},'report4')">Generate report</button></div>
+                    </div>
+                </div>
+                <div class="report-output panel hidden" id="reportOutput">
+                    <div class="section-head" style="margin-top:0">
+                        <div>
+                            <h3 id="reportTitle">Report results</h3>
+                            <p id="reportMeta"></p>
+                        </div><button class="btn btn-outline" onclick="exportTable()">Export CSV</button></div>
+                    <div class="table-wrap" id="reportTable"></div>
+                </div>
+            </section>
+
+            <section class="view" id="view-account">
+                <div class="auth-card">
+                    <div class="eyebrow">WELCOME TO VELORA</div>
+                    <h2 style="font:800 23px Manrope;margin:7px 0">Your account, your journey.</h2>
+                    <p class="muted" style="font-size:12px">Sign in to manage reservations or create an account to book your first ride.</p>
+                    <div class="auth-tabs"><button class="active" id="tabLogin" onclick="authTab('login')">Sign in</button><button id="tabRegister" onclick="authTab('register')">Create account</button></div>
+                    <form id="loginForm" class="stack">
+                        <div class="field"><label>Email address</label><input name="email" type="email" required placeholder="you@example.com"></div>
+                        <div class="field"><label>Password</label><input name="password" type="password" required placeholder="Your password"></div><button class="btn btn-primary" style="margin-top:6px">Sign in</button></form>
+                    <form id="registerForm" class="stack hidden">
+                        <div class="form-grid">
+                            <div class="field"><label>First name *</label><input name="first_name" required></div>
+                            <div class="field"><label>Last name *</label><input name="last_name" required></div>
+                            <div class="field"><label>Email *</label><input name="email" type="email" required></div>
+                            <div class="field"><label>Password *</label><input name="password" type="password" minlength="6" required></div>
+                            <div class="field"><label>National ID *</label><input name="national_id" required></div>
+                            <div class="field"><label>Phone</label><input name="phone"></div>
+                            <div class="field"><label>Driving license no.</label><input name="license_no"></div>
+                            <div class="field"><label>Address</label><input name="address"></div>
+                        </div><button class="btn btn-primary" style="margin-top:6px">Create account</button></form>
+                    <div class="notice" id="authNotice"></div>
+                    <div style="font-size:10px;color:#8a989e;margin-top:17px;line-height:1.6">By continuing, you agree to use your account details for managing your car rental reservations.</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="hidden" id="bookingTemplate"></div>
+    <script src="app.js" defer></script>
+</body>
+
+</html>
